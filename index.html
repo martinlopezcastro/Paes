@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Entrenamiento PAES Matemática M1: 1.195 preguntas con figuras, corrección automática, repaso de falladas y modo ensayo.">
+  <meta name="theme-color" content="#f6f5f1" id="themeColor">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <title>PAES M1 · Entrenamiento</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="top">
+  <div class="brand"><span class="logo">M1</span><div><b>PAES M1</b><small>Entrenamiento</small></div></div>
+  <nav id="nav" aria-label="Principal">
+    <button data-view="home" class="on">Inicio</button>
+    <button data-view="practice">Practicar</button>
+    <button data-view="exam">Ensayo</button>
+    <button data-view="progress">Progreso</button>
+    <button data-view="formulas">Formulario</button>
+    <button data-view="method">Método</button>
+    <button data-view="teacher">Profesor</button>
+  </nav>
+  <button id="themeBtn" class="icon" aria-label="Cambiar tema">☾</button>
+</header>
+
+<main id="main">
+  <section id="v-home" class="view on"></section>
+
+  <section id="v-practice" class="view">
+    <details class="panel filters" id="filtersBox" open>
+      <summary><span>Filtros</span><em id="fSummary"></em></summary>
+      <div class="fgrid">
+        <label>Banco<select id="fB"><option value="all">Todos</option><option value="L">Libro 1000</option><option value="M">MateAnto</option></select></label>
+        <label>Eje<select id="fEje"><option value="all">Todos</option></select></label>
+        <label>Unidad / guía<select id="fU"></select></label>
+        <label>Nivel<select id="fV"><option value="all">Todos</option><option value="1">Básico (V1)</option><option value="2">Intermedio (V2)</option><option value="3">Avanzado (V3)</option><option value="0">Guías acumulativas</option></select></label>
+        <label>Estado<select id="fEst"><option value="pend">Pendientes (sin resolver)</option><option value="nuevas">Nunca intentadas</option><option value="falladas">Falladas</option><option value="resueltas">Resueltas</option><option value="todas">Todas</option></select></label>
+        <label>Orden<select id="fOrd"><option value="sec">En orden</option><option value="rand">Aleatorio</option></select></label>
+        <label class="wide">Buscar<input id="fQ" type="search" placeholder="Palabra del enunciado, tema…"></label>
+      </div>
+    </details>
+    <div id="qArea"></div>
+    <div class="panel"><div class="row between"><b>Mapa del filtro</b><span class="legend"><i class="c-new"></i>nueva <i class="c-ok"></i>resuelta <i class="c-bad"></i>fallada</span></div><div id="qMap" class="map"></div></div>
+  </section>
+
+  <section id="v-exam" class="view"></section>
+  <section id="v-progress" class="view"></section>
+
+  <section id="v-formulas" class="view">
+    <div class="head"><h1>Formulario M1</h1><p>Busca por nombre o tema y toca un eje para filtrar.</p></div>
+    <div class="panel"><input id="fmQ" type="search" placeholder="Pitágoras, pendiente, porcentaje…" aria-label="Buscar fórmula"><div id="fmChips" class="chips"></div></div>
+    <div id="fmList" class="fgrid-cards"></div>
+  </section>
+
+  <section id="v-method" class="view">
+    <div class="head"><h1>Cómo atacar un ejercicio M1</h1><p>Cuatro pasos para convertir el enunciado en un procedimiento.</p></div>
+    <div class="cards4">
+      <article class="panel"><span class="num">01</span><h3>Entender y traducir</h3><p>Anota qué se conoce, qué se pregunta y qué relación une los datos. Pasa el lenguaje cotidiano a ecuaciones, proporciones, tablas o funciones.</p></article>
+      <article class="panel"><span class="num">02</span><h3>Descartar alternativas</h3><p>Antes de calcular todo, revisa signos, unidades, magnitudes y restricciones. Una estimación elimina opciones imposibles.</p></article>
+      <article class="panel"><span class="num">03</span><h3>Leer gráficos y tablas</h3><p>Mira primero ejes, escalas y unidades. Luego interpreta qué significa cada punto, pendiente, máximo o porcentaje.</p></article>
+      <article class="panel"><span class="num">04</span><h3>Comprobar</h3><p>Reemplaza tu resultado en el contexto original y verifica que responde exactamente lo preguntado, con las unidades correctas.</p></article>
+    </div>
+    <div class="panel"><h3>Ritmo PAES</h3><p>La prueba tiene 65 preguntas en 140 minutos: unos <b>2 min 09 s por pregunta</b>. Si una pregunta te atrasa más de 3 minutos, márcala y sigue; vuelve al final.</p></div>
+  </section>
+
+  <section id="v-teacher" class="view"></section>
+</main>
+
+<footer class="foot">Banco: Libro 1000 (Preu M30M) y guías MateAnto · Tu progreso se guarda solo en este dispositivo.</footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="zoom" class="zoom" hidden><img alt=""></div>
+
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="./app.js"></script>
+</body>
+</html>
